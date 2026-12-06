@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+tools/osu_index.json
+tools/eval_*.json
+build/
+dist/
+*.exe
+osu-BPM-Analizer/
+osu-BPM-Analizer-linux-*
+release/
+*.zip
+*.tar.gz
+.venv/
+.build-venv/
+*.bak

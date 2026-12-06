@@ -1,0 +1,6 @@
+numpy
+scipy
+soundfile
+miniaudio
+tkinterdnd2
+pillow
