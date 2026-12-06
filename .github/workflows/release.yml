@@ -2,6 +2,8 @@ name: Build and release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -50,9 +52,14 @@ jobs:
       - name: Smoke test
         run: |
           set +e
-          xvfb-run -a timeout 20 ./osu-BPM-Analizer-linux-x86_64
+          xvfb-run -a timeout 20 ./osu-BPM-Analizer-linux-x86_64 > smoke.log 2>&1
           code=$?
-          if [ "$code" -ne 124 ]; then echo "The app closed by itself (exit code $code)"; exit 1; fi
+          cat smoke.log
+          if [ "$code" -ne 124 ]; then
+            tail -n 25 smoke.log | while IFS= read -r line; do echo "::error::$line"; done
+            echo "::error::The app closed by itself (exit code $code)"
+            exit 1
+          fi
       - name: Package
         run: |
           mkdir osu-BPM-Analizer-linux
@@ -66,6 +73,7 @@ jobs:
 
   release:
     needs: [windows, linux]
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
