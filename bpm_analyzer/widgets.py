@@ -28,16 +28,6 @@ MONO_CHOICES = ('Consolas', 'JetBrains Mono', 'Noto Sans Mono', 'Ubuntu Mono', '
                 'Liberation Mono', 'Source Code Pro', 'Menlo', 'Courier New', 'FreeMono')
 
 
-_FONTS = {}
-
-
-def nf(family, size, weight='normal'):
-    f = _FONTS.get((family, size, weight))
-    if f is None:
-        f = _FONTS[(family, size, weight)] = tkfont.Font(family=family, size=size, weight=weight)
-    return f
-
-
 def pick_fonts(root):
     global FONT, MONO
     try:
@@ -61,7 +51,7 @@ def apply_theme(root):
             pass
     st = ttk.Style(root)
     st.theme_use('clam')
-    st.configure('.', background=BG, foreground=FG, fieldbackground=CARD2, font=nf(FONT, sz(10)),
+    st.configure('.', background=BG, foreground=FG, fieldbackground=CARD2, font=(FONT, sz(10)),
                  bordercolor=BORDER, lightcolor=CARD, darkcolor=CARD, troughcolor=CARD, focuscolor=ACCENT,
                  insertcolor=FG, selectbackground=SEL, selectforeground=FG)
     for name, bg in (('TFrame', BG), ('Card.TFrame', CARD), ('Side.TFrame', SIDEBAR), ('Status.TFrame', SIDEBAR)):
@@ -70,15 +60,15 @@ def apply_theme(root):
     for prefix, bg in (('', BG), ('Card.', CARD), ('Side.', SIDEBAR), ('Status.', SIDEBAR)):
         st.configure(f'{prefix}TLabel', background=bg, foreground=FG)
         st.configure(f'{prefix}Muted.TLabel', background=bg, foreground=MUTED)
-        st.configure(f'{prefix}Faint.TLabel', background=bg, foreground=FAINT, font=nf(FONT, sz(9)))
-    st.configure('H1.TLabel', background=BG, foreground=FG, font=nf(FONT, sz(20), 'bold'))
-    st.configure('Card.H2.TLabel', background=CARD, foreground=FG, font=nf(FONT, sz(15), 'bold'))
-    st.configure('Card.H3.TLabel', background=CARD, foreground=MUTED, font=nf(FONT, sz(9), 'bold'))
-    st.configure('H3.TLabel', background=BG, foreground=MUTED, font=nf(FONT, sz(9), 'bold'))
-    st.configure('Big.TLabel', background=CARD, foreground=ACCENT, font=nf(FONT, sz(34), 'bold'))
-    st.configure('Now.TLabel', background=CARD, foreground=ACCENT, font=nf(FONT, sz(12), 'bold'))
-    st.configure('Time.TLabel', background=CARD, foreground=FG, font=nf(MONO, sz(11)))
-    st.configure('Logo.TLabel', background=SIDEBAR, foreground=ACCENT, font=nf(FONT, sz(15), 'bold'))
+        st.configure(f'{prefix}Faint.TLabel', background=bg, foreground=FAINT, font=(FONT, sz(9)))
+    st.configure('H1.TLabel', background=BG, foreground=FG, font=(FONT, sz(20), 'bold'))
+    st.configure('Card.H2.TLabel', background=CARD, foreground=FG, font=(FONT, sz(15), 'bold'))
+    st.configure('Card.H3.TLabel', background=CARD, foreground=MUTED, font=(FONT, sz(9), 'bold'))
+    st.configure('H3.TLabel', background=BG, foreground=MUTED, font=(FONT, sz(9), 'bold'))
+    st.configure('Big.TLabel', background=CARD, foreground=ACCENT, font=(FONT, sz(34), 'bold'))
+    st.configure('Now.TLabel', background=CARD, foreground=ACCENT, font=(FONT, sz(12), 'bold'))
+    st.configure('Time.TLabel', background=CARD, foreground=FG, font=(MONO, sz(11)))
+    st.configure('Logo.TLabel', background=SIDEBAR, foreground=ACCENT, font=(FONT, sz(15), 'bold'))
     st.configure('Card.Good.TLabel', background=CARD, foreground=GREEN)
     st.configure('Card.Warn.TLabel', background=CARD, foreground=WARN)
 
@@ -89,7 +79,7 @@ def apply_theme(root):
            bordercolor=[('focus', ACCENT), ('active', HOVER)],
            lightcolor=[('focus', ACCENT)], darkcolor=[('focus', ACCENT)])
     st.configure('Accent.TButton', background=ACCENT, foreground=ON_ACCENT, bordercolor=ACCENT,
-                 lightcolor=ACCENT, darkcolor=ACCENT, font=nf(FONT, sz(10), 'bold'))
+                 lightcolor=ACCENT, darkcolor=ACCENT, font=(FONT, sz(10), 'bold'))
     st.map('Accent.TButton', background=[('disabled', CARD), ('pressed', ACCENT_DOWN), ('active', ACCENT_HI)],
            foreground=[('disabled', FAINT)],
            bordercolor=[('focus', FG), ('active', ACCENT_HI)], lightcolor=[('focus', FG)],
@@ -104,7 +94,7 @@ def apply_theme(root):
     for name, fg in (('Nav.TButton', MUTED), ('NavSel.TButton', FG)):
         bg = SIDEBAR if name == 'Nav.TButton' else CARD2
         st.configure(name, background=bg, foreground=fg, bordercolor=bg, lightcolor=bg, darkcolor=bg,
-                     anchor='w', padding=(16, 9), font=nf(FONT, sz(11), 'bold' if name == 'NavSel.TButton' else 'normal'))
+                     anchor='w', padding=(16, 9), font=(FONT, sz(11), 'bold' if name == 'NavSel.TButton' else 'normal'))
         st.map(name, background=[('active', CARD2)], foreground=[('active', FG)],
                bordercolor=[('focus', ACCENT), ('active', CARD2)], lightcolor=[('focus', ACCENT)],
                darkcolor=[('focus', ACCENT)])
@@ -112,7 +102,7 @@ def apply_theme(root):
     for name, fg in (('Toc.TButton', MUTED), ('TocSel.TButton', ACCENT_HI)):
         bg = CARD if name == 'Toc.TButton' else CARD2
         st.configure(name, background=bg, foreground=fg, bordercolor=bg, lightcolor=bg, darkcolor=bg,
-                     anchor='w', padding=(12, 7), font=nf(FONT, sz(10), 'bold' if name == 'TocSel.TButton' else 'normal'))
+                     anchor='w', padding=(12, 7), font=(FONT, sz(10), 'bold' if name == 'TocSel.TButton' else 'normal'))
         st.map(name, background=[('active', CARD2)], foreground=[('active', FG)],
                bordercolor=[('active', CARD2)], lightcolor=[('active', CARD2)], darkcolor=[('active', CARD2)])
 
@@ -142,20 +132,20 @@ def apply_theme(root):
     root.option_add('*TCombobox*Listbox.background', CARD2)
     root.option_add('*TCombobox*Listbox.foreground', FG)
     root.option_add('*TCombobox*Listbox.selectBackground', SEL)
-    root.option_add('*TCombobox*Listbox.font', nf(FONT, sz(10)))
+    root.option_add('*TCombobox*Listbox.font', (FONT, sz(10)))
 
     st.configure('Treeview', background=CARD, fieldbackground=CARD, foreground=FG, rowheight=int(26 * SCALE), borderwidth=0,
                  bordercolor=CARD, lightcolor=CARD, darkcolor=CARD)
     st.configure('Treeview.Heading', background=CARD, foreground=MUTED, borderwidth=0, relief='flat',
-                 font=nf(FONT, sz(9), 'bold'), padding=(6, 6), bordercolor=CARD, lightcolor=CARD, darkcolor=CARD)
+                 font=(FONT, sz(9), 'bold'), padding=(6, 6), bordercolor=CARD, lightcolor=CARD, darkcolor=CARD)
     st.map('Treeview.Heading', background=[('active', CARD2)])
     st.map('Treeview', background=[('selected', SEL)], foreground=[('selected', FG)])
-    st.configure('Palette.Treeview', rowheight=int(30 * SCALE), font=nf(FONT, sz(11)), background=CARD, fieldbackground=CARD)
+    st.configure('Palette.Treeview', rowheight=int(30 * SCALE), font=(FONT, sz(11)), background=CARD, fieldbackground=CARD)
     st.map('Palette.Treeview', background=[('selected', SEL)], foreground=[('selected', FG)])
     st.configure('TNotebook', background=CARD, borderwidth=0, bordercolor=CARD, lightcolor=CARD, darkcolor=CARD,
                  tabmargins=(0, 0, 0, 0))
     st.configure('TNotebook.Tab', background=CARD, foreground=MUTED, padding=(16, 8), borderwidth=0,
-                 bordercolor=CARD, lightcolor=CARD, focuscolor=ACCENT, font=nf(FONT, sz(10), 'bold'))
+                 bordercolor=CARD, lightcolor=CARD, focuscolor=ACCENT, font=(FONT, sz(10), 'bold'))
     st.map('TNotebook.Tab', background=[('selected', CARD2), ('active', CARD2)],
            foreground=[('selected', ACCENT), ('active', FG)], expand=[('selected', [0, 0, 0, 0])],
            bordercolor=[('selected', CARD2), ('!selected', CARD)], lightcolor=[('selected', CARD2), ('!selected', CARD)],
@@ -180,7 +170,7 @@ def card(parent, padding=14, **kw):
 def listbox(parent, **kw):
     return tk.Listbox(parent, bg=CARD, fg=FG, selectbackground=SEL, selectforeground=FG, borderwidth=0,
                       highlightthickness=1, highlightbackground=CARD, highlightcolor=BORDER, activestyle='none',
-                      font=nf(FONT, sz(10)), exportselection=False, **kw)
+                      font=(FONT, sz(10)), exportselection=False, **kw)
 
 
 def tree(parent, cols, height=None):
@@ -548,10 +538,10 @@ class BpmGraph(tk.Canvas):
         res = self.result
         if not res or not res.segments or w < 50:
             self._geo = None
-            self.create_text(w / 2, h / 2 - 12, text='♪', fill=FAINT, font=nf(FONT, sz(28)))
-            self.create_text(w / 2, h / 2 + 22, text=t('an.graph_empty'), fill=MUTED, font=nf(FONT, sz(11)))
+            self.create_text(w / 2, h / 2 - 12, text='♪', fill=FAINT, font=(FONT, sz(28)))
+            self.create_text(w / 2, h / 2 + 22, text=t('an.graph_empty'), fill=MUTED, font=(FONT, sz(11)))
             if not res:
-                self.create_text(w / 2, h / 2 + 46, text=t('an.graph_help'), fill=FAINT, font=nf(FONT, sz(9)))
+                self.create_text(w / 2, h / 2 + 46, text=t('an.graph_help'), fill=FAINT, font=(FONT, sz(9)))
             return
         L, R, T, B = 50, 18, 24, 28
         PW = w - L - R
@@ -573,7 +563,7 @@ class BpmGraph(tk.Canvas):
         while b < hi:
             y = Y(b)
             self.create_line(L, y, w - R, y, fill=CARD2)
-            self.create_text(L - 8, y, text=f'{b:g}', anchor='e', fill=FAINT, font=nf(FONT, sz(8)))
+            self.create_text(L - 8, y, text=f'{b:g}', anchor='e', fill=FAINT, font=(FONT, sz(8)))
             b += bstep
 
         step = next((s for s in self.TICKS if span / s <= max(2.0, PW / 85)), 2400)
@@ -583,7 +573,7 @@ class BpmGraph(tk.Canvas):
             x = X(tm)
             if self.zoomed:
                 self.create_line(x, T, x, h - B, fill=CARD2)
-            self.create_text(x, h - B + 14, text=self._tick_label(tm, step), fill=FAINT, font=nf(FONT, sz(8)))
+            self.create_text(x, h - B + 14, text=self._tick_label(tm, step), fill=FAINT, font=(FONT, sz(8)))
             k += 1
 
         if self.sel is not None and self.sel[1] > self.sel[0]:
@@ -595,7 +585,7 @@ class BpmGraph(tk.Canvas):
                 if X(b) - X(a) > 150:
                     self.create_text((X(a) + X(b)) / 2, h - B - 10,
                                      text=f'{fmt_time(self.sel[0])} – {fmt_time(self.sel[1])}', fill=BLUE,
-                                     font=nf(FONT, sz(8)))
+                                     font=(FONT, sz(8)))
         peaks = self._waveform(v0, v1, max(2, min(int(PW), 1600)))
         wave_id = None
         if peaks is not None and len(peaks) > 1:
@@ -655,7 +645,7 @@ class BpmGraph(tk.Canvas):
                 self.create_line(x, T, x, h - B, fill=BLUE, dash=(2, 4))
                 if (self.zoomed or len(marks) <= PW / 90) and x - last >= 74 and x <= w - R - 60:
                     self.create_text(x + 3, T + 2, text=fmt_time(segs[i].start), anchor='nw', fill=BLUE,
-                                     font=nf(FONT, sz(8)))
+                                     font=(FONT, sz(8)))
                     last = x
         if len(pts) >= 4:
             self.create_line(*pts, fill=ACCENT, width=3)
@@ -664,7 +654,7 @@ class BpmGraph(tk.Canvas):
             x0, x1 = Xc(starts(i)), Xc(ends(i))
             if x1 - x0 > 46:
                 self.create_text((x0 + x1) / 2, Y(s.bpm) - 11, text=fmt_bpm(s.bpm), fill=FG,
-                                 font=nf(FONT, sz(9), 'bold'))
+                                 font=(FONT, sz(9), 'bold'))
 
         if self.overlay is not None:
             bpm, off, a, b = self.overlay
@@ -680,9 +670,9 @@ class BpmGraph(tk.Canvas):
             self.create_rectangle(L, 4, w - R, 9, fill=CARD2, outline='')
             a = L + PW * v0 / dur
             self.create_rectangle(a, 3, max(a + 3, L + PW * v1 / dur), 10, fill=MUTED, outline='')
-            self.create_text(L - 8, 7, text=f'×{dur / span:.3g}', anchor='e', fill=ACCENT, font=nf(FONT, sz(8), 'bold'))
+            self.create_text(L - 8, 7, text=f'×{dur / span:.3g}', anchor='e', fill=ACCENT, font=(FONT, sz(8), 'bold'))
         if self.filter_label and self.zoomed and span <= 20.0:
-            self.create_text(w - R, T + 2, text=self.filter_label, anchor='ne', fill=WARN, font=nf(FONT, sz(8), 'bold'))
+            self.create_text(w - R, T + 2, text=self.filter_label, anchor='ne', fill=WARN, font=(FONT, sz(8), 'bold'))
         self.set_playhead(self.playhead)
 
     def _motion(self, ev):
@@ -727,7 +717,7 @@ def _tip_show(widget, text):
         win = tk.Toplevel(widget)
         win.overrideredirect(True)
         win.attributes('-topmost', True)
-        tk.Label(win, text=text, bg=CARD2, fg=FG, font=nf(FONT, sz(9)), padx=10, pady=5, justify='left',
+        tk.Label(win, text=text, bg=CARD2, fg=FG, font=(FONT, sz(9)), padx=10, pady=5, justify='left',
                  highlightthickness=1, highlightbackground=BORDER).pack()
         win.update_idletasks()
         x = widget.winfo_rootx() + (widget.winfo_width() - win.winfo_reqwidth()) // 2
@@ -757,7 +747,7 @@ class Toast:
 
     def __init__(self, root):
         self.root = root
-        self.lbl = tk.Label(root, bg=CARD2, fg=FG, font=nf(FONT, sz(10)), padx=16, pady=10, justify='left',
+        self.lbl = tk.Label(root, bg=CARD2, fg=FG, font=(FONT, sz(10)), padx=16, pady=10, justify='left',
                             highlightthickness=1, highlightbackground=BORDER, wraplength=420)
         self._job = None
 
@@ -794,11 +784,11 @@ class CommandPalette(tk.Toplevel):
         self.var = tk.StringVar()
         top = tk.Frame(inner, bg=CARD)
         top.pack(fill='x', padx=12, pady=(12, 6))
-        tk.Label(top, text='⌕', bg=CARD, fg=ACCENT, font=nf(FONT, sz(14))).pack(side='left')
+        tk.Label(top, text='⌕', bg=CARD, fg=ACCENT, font=(FONT, sz(14))).pack(side='left')
         self.entry = tk.Entry(top, textvariable=self.var, bg=CARD, fg=FG, insertbackground=FG, relief='flat',
-                              font=nf(FONT, sz(13)), highlightthickness=0)
+                              font=(FONT, sz(13)), highlightthickness=0)
         self.entry.pack(side='left', fill='x', expand=True, padx=(8, 0))
-        self.ph = tk.Label(top, text=t('cmd.palette'), bg=CARD, fg=FAINT, font=nf(FONT, sz(13)))
+        self.ph = tk.Label(top, text=t('cmd.palette'), bg=CARD, fg=FAINT, font=(FONT, sz(13)))
         self.ph.place(in_=self.entry, x=2, y=0)
         self.ph.bind('<Button-1>', lambda e: self.entry.focus_set())
         tk.Frame(inner, bg=BORDER, height=1).pack(fill='x')

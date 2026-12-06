@@ -103,6 +103,45 @@ def enable_dpi_awareness():
         pass
 
 
+NOEMOJI_CONF = """<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <include ignore_missing="yes">{base}</include>
+  <selectfont>
+    <rejectfont>
+      <pattern><patelt name="color"><bool>true</bool></patelt></pattern>
+      <glob>*Emoji*</glob>
+    </rejectfont>
+  </selectfont>
+</fontconfig>
+"""
+
+
+def avoid_color_emoji():
+    if IS_WIN or IS_MAC:
+        return
+    try:
+        import ctypes
+        if ctypes.CDLL('libXft.so.2').XftGetVersion() >= 20305:
+            return
+    except (OSError, AttributeError):
+        pass
+    from xml.sax.saxutils import escape
+    path = os.path.join(data_dir(), 'fonts-noemoji.conf')
+    base = os.environ.get('FONTCONFIG_FILE') or '/etc/fonts/fonts.conf'
+    if os.path.abspath(base) == os.path.abspath(path):
+        return
+    text = NOEMOJI_CONF.format(base=escape(base))
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) or open(path, encoding='utf-8').read() != text:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(text)
+    except OSError:
+        return
+    os.environ['FONTCONFIG_FILE'] = path
+
+
 def set_titlebar(win, dark):
     if not IS_WIN:
         return
