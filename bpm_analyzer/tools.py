@@ -200,7 +200,7 @@ class ToolsPage:
         ttk.Label(c, text=t('tl.check_hint'), style='Card.Faint.TLabel').pack(anchor='w', pady=(0, 8))
         row = ttk.Frame(c, style='Card.TFrame')
         row.pack(fill='x')
-        self.sec_lbl = ttk.Label(row, text='', style='Card.TLabel', font=(W.FONT, W.sz(10), 'bold'))
+        self.sec_lbl = ttk.Label(row, text='', style='Card.TLabel', font=W.nf(W.FONT, W.sz(10), 'bold'))
         self.sec_lbl.pack(side='left', padx=(0, 12))
         ttk.Label(row, text='BPM', style='Card.Muted.TLabel').pack(side='left')
         self.e_bpm = ttk.Entry(row, textvariable=app.v_mbpm, width=10)
@@ -284,7 +284,7 @@ class ToolsPage:
         grid.pack(anchor='w', pady=(6, 0))
         self.snap_lbls = []
         for k, d in enumerate(DIVS):
-            lb = ttk.Label(grid, text='', style='Card.TLabel', font=(W.MONO, W.sz(10)))
+            lb = ttk.Label(grid, text='', style='Card.TLabel', font=W.nf(W.MONO, W.sz(10)))
             lb.grid(row=k // 4, column=k % 4, sticky='w', padx=(0, 26), pady=1)
             self.snap_lbls.append(lb)
         for title, var, tipkey, attr in (('tl.sv', app.v_svref, 'tl.sv_tip', 'sv_lbl'),
@@ -915,7 +915,7 @@ class ToolsPage:
         dur = self._dur()
         pw, ph = w - L - R, h - T - B
         if dur <= 0:
-            cv.create_text(w / 2, h / 2, text=t('tl.plot_empty'), fill=W.FAINT, font=(W.FONT, W.sz(10)))
+            cv.create_text(w / 2, h / 2, text=t('tl.plot_empty'), fill=W.FAINT, font=W.nf(W.FONT, W.sz(10)))
             return
 
         def X(tm):
@@ -939,7 +939,7 @@ class ToolsPage:
                 cv.create_text(x + 3, T + 1, text=fmt_num(bpm, 2), anchor='nw', fill=W.ACCENT, font=f)
                 last_lbl = x
         if rep is None:
-            cv.create_text(w / 2, T + ph / 2, text=t('tl.plot_empty'), fill=W.FAINT, font=(W.FONT, W.sz(10)))
+            cv.create_text(w / 2, T + ph / 2, text=t('tl.plot_empty'), fill=W.FAINT, font=W.nf(W.FONT, W.sz(10)))
             self.tick(force=True)
             return
         per = rep.periods if rep.periods is not None and len(rep.periods) else np.array([60.0 / rep.bpm])
@@ -997,7 +997,7 @@ class ToolsPage:
         anchor = 'ne' if x > w - 150 else 'nw'
         self.cv.create_line(x, 0, x, self.cv.winfo_height(), fill=W.FAINT, dash=(2, 3), tags='hover')
         self.cv.create_text(x + (-6 if anchor == 'ne' else 6), 4, text=txt, anchor=anchor, fill=W.FG,
-                            font=(W.MONO, W.sz(9)), tags='hover')
+                            font=W.nf(W.MONO, W.sz(9)), tags='hover')
 
     def _listen_label(self):
         W_set(self.listen_btn, ('■  ' + t('tl.listen_stop')) if self.st['listening'] else ('♪  ' + t('tl.listen')))

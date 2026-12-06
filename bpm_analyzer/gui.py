@@ -683,7 +683,7 @@ class App(tk.Tk):
         self.notify('English' if code == 'en' else 'Español', 'ok')
 
     def _placeholder(self, entry, var, text):
-        lbl = tk.Label(entry, text=text, bg=CARD2, fg=FAINT, font=(W.FONT, W.sz(10)))
+        lbl = tk.Label(entry, text=text, bg=CARD2, fg=FAINT, font=W.nf(W.FONT, W.sz(10)))
 
         def update(*_):
             try:
@@ -1462,7 +1462,7 @@ class App(tk.Tk):
         oc.grid(row=0, column=1, sticky='nsew')
         oc.columnconfigure(1, weight=1)
         ttk.Label(oc, text=t('no.ref').upper(), style='Card.H3.TLabel').grid(row=0, column=0, sticky='w')
-        ref = ttk.Entry(oc, textvariable=self.v_ref, width=12, font=(W.FONT, W.sz(13), 'bold'))
+        ref = ttk.Entry(oc, textvariable=self.v_ref, width=12, font=W.nf(W.FONT, W.sz(13), 'bold'))
         ref.grid(row=0, column=1, sticky='w', padx=(12, 0))
         ref.bind('<Return>', lambda e: self.norm_preview())
         ttk.Label(oc, text=t('no.ref_hint'), style='Card.Faint.TLabel', wraplength=480, justify='left').grid(
@@ -1484,7 +1484,7 @@ class App(tk.Tk):
         self.paste_frame.grid(row=4, column=0, columnspan=2, sticky='nsew', pady=(6, 0))
         ttk.Label(self.paste_frame, text=t('no.paste'), style='Card.Faint.TLabel').pack(anchor='w')
         self.paste_box = tk.Text(self.paste_frame, height=4, bg=CARD2, fg=FG, insertbackground=FG, relief='flat',
-                                 font=(W.MONO, W.sz(9)), highlightthickness=1, highlightbackground=CARD2,
+                                 font=W.nf(W.MONO, W.sz(9)), highlightthickness=1, highlightbackground=CARD2,
                                  highlightcolor=ACCENT, wrap='none')
         self.paste_box.pack(fill='both', expand=True)
         self.paste_box.insert('1.0', self.paste_text)
@@ -1808,7 +1808,7 @@ class App(tk.Tk):
             sw.pack()
             sel = name == theme.current['name']
             ttk.Label(cell, text=t('th.' + name), style='Card.TLabel' if sel else 'Card.Muted.TLabel',
-                      font=(W.FONT, W.sz(9), 'bold' if sel else 'normal')).pack(anchor='w', pady=(3, 0))
+                      font=W.nf(W.FONT, W.sz(9), 'bold' if sel else 'normal')).pack(anchor='w', pady=(3, 0))
             self.first_setting = self.first_setting or sw
 
         ttk.Label(c, text=t('se.accent'), style='Card.Muted.TLabel').pack(anchor='w', pady=(8, 4))

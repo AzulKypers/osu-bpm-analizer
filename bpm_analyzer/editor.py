@@ -225,13 +225,13 @@ class EditorPage:
         W.tip(sc, t('ed.bg_dim_tip'))
 
         ttk.Label(side, text=t('ed.keys').upper(), style='Card.H3.TLabel').pack(anchor='w')
-        self.keys_lbl = ttk.Label(side, text='', style='Card.TLabel', font=(W.MONO, W.sz(11)))
+        self.keys_lbl = ttk.Label(side, text='', style='Card.TLabel', font=W.nf(W.MONO, W.sz(11)))
         self.keys_lbl.pack(anchor='w', pady=(4, 0))
         ttk.Label(side, text=t('ed.keys_hint'), style='Card.Faint.TLabel', wraplength=250,
                   justify='left').pack(anchor='w', pady=(2, 10))
 
         ttk.Label(side, text=t('ed.timing_head').upper(), style='Card.H3.TLabel').pack(anchor='w')
-        self.red_lbl = ttk.Label(side, text='—', style='Card.TLabel', font=(W.MONO, W.sz(9)))
+        self.red_lbl = ttk.Label(side, text='—', style='Card.TLabel', font=W.nf(W.MONO, W.sz(9)))
         self.red_lbl.pack(anchor='w', pady=(4, 2))
         trow = ttk.Frame(side, style='Card.TFrame')
         trow.pack(anchor='w', pady=2)
@@ -277,14 +277,14 @@ class EditorPage:
             W.tip(b, t(key))
         dv = ttk.Frame(top, style='Card.TFrame')
         dv.pack(side='right', padx=(14, 4))
-        ttk.Label(dv, text=t('ed.divisor'), style='Card.TLabel', font=(W.FONT, W.sz(11), 'bold')).grid(
+        ttk.Label(dv, text=t('ed.divisor'), style='Card.TLabel', font=W.nf(W.FONT, W.sz(11), 'bold')).grid(
             row=0, column=0, columnspan=2, sticky='w')
         self.v_div = tk.DoubleVar(value=DIVISORS.index(self.st.div) if self.st.div in DIVISORS else 3)
         sc = ttk.Scale(dv, from_=0, to=len(DIVISORS) - 1, variable=self.v_div, orient='horizontal',
                        length=int(200 * W.SCALE), command=lambda v: self._div_scale(), takefocus=False)
         sc.grid(row=1, column=0, pady=(2, 0))
         W.tip(sc, t('ed.snap_hint'))
-        self.div_lbl = ttk.Label(dv, text='1/4', style='Card.TLabel', font=(W.MONO, W.sz(15), 'bold'), width=5,
+        self.div_lbl = ttk.Label(dv, text='1/4', style='Card.TLabel', font=W.nf(W.MONO, W.sz(15), 'bold'), width=5,
                                  anchor='e')
         self.div_lbl.grid(row=1, column=1, padx=(8, 0))
         self.tl = tk.Canvas(top, height=int(58 * W.SCALE), bg=W.FIELD, highlightthickness=0, cursor='hand2')
@@ -460,7 +460,7 @@ class EditorPage:
         cv.delete('all')
         cv.configure(bg=W.FIELD)
         if c is None:
-            cv.create_text(w / 2, h / 2, text=t('ed.tl_empty'), fill=W.FIELD_HINT, font=(W.FONT, W.sz(9)))
+            cv.create_text(w / 2, h / 2, text=t('ed.tl_empty'), fill=W.FIELD_HINT, font=W.nf(W.FONT, W.sz(9)))
             return
         cur = self.now()
         span = self.st.tl_span * 1000.0
@@ -499,7 +499,7 @@ class EditorPage:
                 cv.create_line(x, y, self._tl_x(min(end, b), cur, w), y, fill=_blend(colour, W.FIELD, 0.5), width=rad)
             cv.create_oval(x - rad, y - rad, x + rad, y + rad, fill=colour, outline='')
         cv.create_line(w / 2, 0, w / 2, h, fill='#ffffff', width=2)
-        cv.create_text(6, 4, text=f'{self.st.tl_span:g}s', anchor='nw', fill=W.FIELD_HINT, font=(W.FONT, W.sz(8)))
+        cv.create_text(6, 4, text=f'{self.st.tl_span:g}s', anchor='nw', fill=W.FIELD_HINT, font=W.nf(W.FONT, W.sz(8)))
 
     def _tl_click(self, e):
         c = self.chart
@@ -913,7 +913,7 @@ class EditorPage:
         f = self.app.current
         maps = self.song_maps(f) if f else []
         if f:
-            ttk.Label(box, text=W.display_name(f), style='Card.TLabel', font=(W.FONT, W.sz(11), 'bold')).pack(anchor='w')
+            ttk.Label(box, text=W.display_name(f), style='Card.TLabel', font=W.nf(W.FONT, W.sz(11), 'bold')).pack(anchor='w')
         if maps:
             ttk.Label(box, text=t('ed.existing').upper(), style='Card.H3.TLabel').pack(anchor='w', pady=(10, 4))
             for path, label in maps[:12]:
@@ -1384,7 +1384,7 @@ class EditorPage:
                                     fill=theme.blend(base, KIAI, 0.13), width=0, tags=sc)
             cv.create_rectangle(x0 - 5, yb, x0 - 1, ya, fill=KIAI, width=0, tags=sc)
             if t_bot <= a <= t_top:
-                cv.create_text(x0 - 8, ya, text='kiai ▲', anchor='se', fill=KIAI, font=(W.FONT, W.sz(8), 'bold'),
+                cv.create_text(x0 - 8, ya, text='kiai ▲', anchor='se', fill=KIAI, font=W.nf(W.FONT, W.sz(8), 'bold'),
                                tags=sc)
         xl = (self._xl if self._xl is not None else x0) - (0 if self._wave else -74)
         if self._wave:
@@ -1395,7 +1395,7 @@ class EditorPage:
             col = LINE_COLORS.get(kind, W.COL_LINE)
             cv.create_line(x0, y, x1, y, fill=col, width=2 if kind == 'measure' else 1, tags=sc)
             if kind == 'measure':
-                cv.create_text(xl - 82, y, text=fmt_ms(tm), anchor='e', fill=W.FIELD_TICK, font=(W.MONO, W.sz(8)), tags=sc)
+                cv.create_text(xl - 82, y, text=fmt_ms(tm), anchor='e', fill=W.FIELD_TICK, font=W.nf(W.MONO, W.sz(8)), tags=sc)
         for tm, kind in c.grid(t_bot, t_top, 1):
             y = self.y_of(tm, cur, hit)
             cv.create_line(x1 + 2, y, x1 + (9 if kind == 'measure' else 6), y, fill=W.FIELD_TICK, tags=sc)
@@ -1406,7 +1406,7 @@ class EditorPage:
                 cv.create_line(x0, y, x1, y, fill=ACCENT, width=1, dash=(6, 3), tags=sc)
                 cv.create_line(x1, y, x1 + 14, y, fill=ACCENT, width=4 if hot == ('red', k) else 2, tags=sc)
                 cv.create_text(x1 + 18, y, text=f'{r.bpm:.3f}'.rstrip('0').rstrip('.') + ' BPM', anchor='w',
-                               fill=ACCENT, font=(W.FONT, W.sz(9), 'bold'), tags=sc)
+                               fill=ACCENT, font=W.nf(W.FONT, W.sz(9), 'bold'), tags=sc)
         for tm in c.bookmarks:
             if t_bot <= tm <= t_top:
                 y = self.y_of(tm, cur, hit)
@@ -1439,13 +1439,13 @@ class EditorPage:
             cv.create_line(x0, y, x1 + 12, y, fill='#ffffff', width=2)
 
         cv.create_rectangle(x0, hit - 2, x1, hit + 2, fill=JUDGE, width=0)
-        cv.create_text(xl - 82, hit, text='', anchor='e', fill=W.FIELD_FG, font=(W.MONO, W.sz(11), 'bold'), tags='curtime')
-        cv.create_text(x1 + 18, hit + 18, text='', anchor='w', fill=W.FIELD_HINT, font=(W.FONT, W.sz(9), 'bold'), tags='curbpm')
+        cv.create_text(xl - 82, hit, text='', anchor='e', fill=W.FIELD_FG, font=W.nf(W.MONO, W.sz(11), 'bold'), tags='curtime')
+        cv.create_text(x1 + 18, hit + 18, text='', anchor='w', fill=W.FIELD_HINT, font=W.nf(W.FONT, W.sz(9), 'bold'), tags='curbpm')
         self._fixed_labels(c, cur)
         self._draw_hover()
         self._update_hs_buttons()
         if self.app.editor_loading():
-            cv.create_text(w / 2, 30, text=t('ed.loading'), fill=W.FIELD_HINT, font=(W.FONT, W.sz(11)))
+            cv.create_text(w / 2, 30, text=t('ed.loading'), fill=W.FIELD_HINT, font=W.nf(W.FONT, W.sz(11)))
         self._set_time(cur)
         self._draw_mini()
 
@@ -1486,7 +1486,7 @@ class EditorPage:
         if len(name) > room:
             name = name[:max(2, room - 1)] + '…'
         cv.create_rectangle(rx0, 0, rx1, 20, fill=W.FIELD, width=0)
-        cv.create_text((rx0 + rx1) / 2, 10, text=name, fill=W.FIELD_HINT, font=(W.FONT, W.sz(8), 'bold'))
+        cv.create_text((rx0 + rx1) / 2, 10, text=name, fill=W.FIELD_HINT, font=W.nf(W.FONT, W.sz(8), 'bold'))
 
     def _draw_hover(self):
         cv = self.cv
@@ -1500,7 +1500,7 @@ class EditorPage:
         cv.create_rectangle(x0 + col * colw + 3 + g2, y - NOTE_H / 2, x0 + (col + 1) * colw - 3 - g2, y + NOTE_H / 2,
                             outline=W.FIELD_HINT, dash=(3, 2), tags='hover')
         cv.create_text(10, h - 10, text=f'{fmt_ms(tm)}  ·  {t("ed.col")} {col + 1}', anchor='sw', fill=W.FIELD_HINT,
-                       font=(W.MONO, W.sz(9)), tags='hover')
+                       font=W.nf(W.MONO, W.sz(9)), tags='hover')
 
     def _fixed_labels(self, c, cur):
         r, i = c.red_at(cur)

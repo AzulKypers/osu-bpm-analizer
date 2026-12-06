@@ -380,13 +380,13 @@ class PatternsPage:
                 x0 = c * (cw + gap)
                 cv.create_text(x0 + 4, ys[c], text=term, anchor='nw', fill=W.FG, font=f_name)
                 tid = cv.create_text(x0 + 4, ys[c] + 18, text=desc, anchor='nw', fill=W.MUTED,
-                                     font=(W.FONT, W.sz(9)), width=cw - 12)
+                                     font=W.nf(W.FONT, W.sz(9)), width=cw - 12)
                 bb = cv.bbox(tid)
                 ys[c] = bb[3] + 12
                 shown += 1
             y = max(ys) + 18
         if not shown:
-            cv.create_text(width / 2, 60, text=t('pt.none'), fill=W.FAINT, font=(W.FONT, W.sz(10)))
+            cv.create_text(width / 2, 60, text=t('pt.none'), fill=W.FAINT, font=W.nf(W.FONT, W.sz(10)))
             y = 120
         cv.create_text(4, y, text=t('pt.credit'), anchor='nw', fill=W.FAINT, font=f_desc, width=width - 8)
         cv.configure(scrollregion=(0, 0, width, y + 40))
