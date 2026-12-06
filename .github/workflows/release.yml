@@ -47,12 +47,24 @@ jobs:
           python-version: '3.12'
       - name: System packages
         run: sudo apt-get update && sudo apt-get install -y libsndfile1 xvfb binutils
+      - name: Source diagnostic
+        continue-on-error: true
+        run: |
+          set +e
+          python -m pip install -r requirements.txt
+          export PYTHONFAULTHANDLER=1
+          xvfb-run -a timeout 20 python -X faulthandler app.py > src.log 2>&1
+          code=$?
+          cat src.log
+          tail -n 30 src.log | while IFS= read -r line; do echo "::warning::src $line"; done
+          echo "::warning::source run exit code $code"
+          python -c "import tkinter; print('tk', tkinter.TkVersion)" 2>&1 | while IFS= read -r line; do echo "::warning::$line"; done
       - name: Build
         run: PYTHON=python bash linux/build.sh
       - name: Smoke test
         run: |
           set +e
-          xvfb-run -a timeout 20 ./osu-BPM-Analizer-linux-x86_64 > smoke.log 2>&1
+          PYTHONFAULTHANDLER=1 xvfb-run -a timeout 20 ./osu-BPM-Analizer-linux-x86_64 > smoke.log 2>&1
           code=$?
           cat smoke.log
           if [ "$code" -ne 124 ]; then
