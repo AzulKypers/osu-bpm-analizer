@@ -15,6 +15,8 @@ if mode.startswith('app'):
             m.music_vol = 0.8
             return m
         gui.Player = fake
+    if 'noanalyzer' in mode:
+        gui.App._build_analyzer = lambda self, page: None
     if 'nothreads' in mode:
         import threading
         threading.Thread.start = lambda self: None
@@ -25,8 +27,19 @@ if mode.startswith('app'):
     print(mode, 'ok')
     raise SystemExit
 
-from bpm_analyzer import widgets as W
+from bpm_analyzer import widgets as W, theme, platform_utils as PU
+if 'noanalyzer' in mode:
+    pass
 r = tk.Tk()
+if 'setup' in mode:
+    PU.setup_tk(r)
+if 'scal' in mode:
+    base = float(r.tk.call('tk', 'scaling'))
+    print('base scaling', base)
+    W.PX = base
+    r.tk.call('tk', 'scaling', base)
+if 'pal' in mode:
+    theme.apply('sakura', '', 1.0)
 if 'nomap' in mode:
     ttk.Style.map = lambda self, *a, **k: None
 if 'player' in mode:
