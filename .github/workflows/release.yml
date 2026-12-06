@@ -50,15 +50,8 @@ jobs:
       - name: Source diagnostic
         continue-on-error: true
         run: |
-          set +e
           python -m pip install -r requirements.txt
-          export PYTHONFAULTHANDLER=1
-          xvfb-run -a timeout 20 python -X faulthandler app.py > src.log 2>&1
-          code=$?
-          cat src.log
-          tail -n 30 src.log | while IFS= read -r line; do echo "::warning::src $line"; done
-          echo "::warning::source run exit code $code"
-          python -c "import tkinter; print('tk', tkinter.TkVersion)" 2>&1 | while IFS= read -r line; do echo "::warning::$line"; done
+          bash .github/diag.sh
       - name: Build
         run: PYTHON=python bash linux/build.sh
       - name: Smoke test
